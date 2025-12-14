@@ -1,0 +1,163 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 550px;
+                 background-color: #1e1e1e;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#FF6B6B", "font": {"color": "white"}, "id": "QUERY", "label": "QUERY", "shape": "dot", "size": 30, "x": 0, "y": 0}, {"color": "#3498DB", "font": {"color": "white"}, "id": "Ambedkar", "label": "Ambedkar", "shape": "dot", "size": 33, "x": 260.0, "y": 0.0}, {"color": "#3498DB", "font": {"color": "white"}, "id": "found", "label": "found", "shape": "dot", "size": 19, "x": 210.34441853748635, "y": 152.824165596043}, {"color": "#3498DB", "font": {"color": "white"}, "id": "majority", "label": "majority", "shape": "dot", "size": 19, "x": 80.34441853748633, "y": 247.27469423673992}, {"color": "#3498DB", "font": {"color": "white"}, "id": "preside", "label": "preside", "shape": "dot", "size": 18, "x": -80.3444185374863, "y": 247.27469423673995}, {"color": "#3498DB", "font": {"color": "white"}, "id": "conference", "label": "conference", "shape": "dot", "size": 18, "x": -210.34441853748632, "y": 152.82416559604303}, {"color": "#3498DB", "font": {"color": "white"}, "id": "challenge", "label": "challenge", "shape": "dot", "size": 18, "x": -260.0, "y": 3.184081677783118e-14}, {"color": "#3498DB", "font": {"color": "white"}, "id": "Hinduism", "label": "Hinduism", "shape": "dot", "size": 18, "x": -210.34441853748635, "y": -152.82416559604297}, {"color": "#3498DB", "font": {"color": "white"}, "id": "BABASAHEB", "label": "BABASAHEB", "shape": "dot", "size": 15, "x": -80.34441853748636, "y": -247.27469423673992}, {"color": "#3498DB", "font": {"color": "white"}, "id": "AMBEDKAR", "label": "AMBEDKAR", "shape": "dot", "size": 15, "x": 80.34441853748628, "y": -247.27469423673995}, {"color": "#3498DB", "font": {"color": "white"}, "id": "WRITINGS", "label": "WRITINGS", "shape": "dot", "size": 15, "x": 210.34441853748632, "y": -152.8241655960431}]);
+                  edges = new vis.DataSet([{"from": "QUERY", "to": "Ambedkar", "width": 1}, {"from": "QUERY", "to": "found", "width": 1}, {"from": "QUERY", "to": "majority", "width": 1}, {"from": "QUERY", "to": "preside", "width": 1}, {"from": "QUERY", "to": "conference", "width": 1}, {"from": "QUERY", "to": "challenge", "width": 1}, {"from": "QUERY", "to": "Hinduism", "width": 1}, {"from": "QUERY", "to": "BABASAHEB", "width": 1}, {"from": "QUERY", "to": "AMBEDKAR", "width": 1}, {"from": "QUERY", "to": "WRITINGS", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "barnesHut": {
+            "avoidOverlap": 0,
+            "centralGravity": 0.3,
+            "damping": 0.09,
+            "gravitationalConstant": -50000,
+            "springConstant": 0.001,
+            "springLength": 250
+        },
+        "enabled": false,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

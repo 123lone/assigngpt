@@ -1,0 +1,10 @@
+sentence-transformers
+pypdf
+spacy
+networkx
+python-louvain
+numpy
+tqdm
+streamlit
+requests
+scikit-learn
